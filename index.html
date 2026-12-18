@@ -657,7 +657,7 @@ footer .logo{font-size:24px}
       add(m);
     }
   };
-  document.querySelector('#agente .replay').addEventListener('click', play);
+  document.querySelector('#agente .replay')?.addEventListener('click', play);
   const chatIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { chatIo.disconnect(); play(); } }, { threshold: .3 });
   if (reduce) play(); else chatIo.observe(document.querySelector('#agente .handset'));
 }
