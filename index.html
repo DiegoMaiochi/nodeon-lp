@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0d0c;--bg2:#111413;--line:#232826;--ink:#ecebe7;--mute:#9a9f9b;--g:#22b24c;--g2:#3ddc6a}
+:root{color-scheme:dark;--bg:#070b14;--bg2:#0c1220;--line:#1c2740;--ink:#ecebe7;--mute:#9a9f9b;--g:#2f7bff;--g2:#5aa2ff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -32,15 +32,15 @@ section{padding:clamp(80px,12vw,150px) 0}
 .logo svg{height:1.06em;width:auto;margin:0 .01em;transform:translateY(.12em)}
 
 /* buttons */
-.cta{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 26px;border-radius:999px;background:var(--g);color:#06110a;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 0 0 0 rgba(34,178,76,.5)}
-.cta:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(34,178,76,.6)}
+.cta{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 26px;border-radius:999px;background:var(--g);color:#04101f;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 0 0 0 rgba(47,123,255,.5)}
+.cta:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(47,123,255,.6)}
 .cta:focus-visible,.nav a:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
 .cta svg{width:20px;height:20px;flex:none}
 .cta.sm{min-height:44px;padding:0 18px;font-size:15px}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(11,13,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav.solid{background:rgba(7,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .nav .links{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
 .nav .links a{text-decoration:none;color:var(--mute);transition:color .2s}
@@ -57,8 +57,8 @@ header,section,footer{position:relative;z-index:1}
 .hero .lead{margin:26px 0 38px;max-width:30em}
 .hero .note{margin-top:18px;font-size:14px;color:var(--mute)}
 .badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mute);background:rgba(17,20,19,.6);backdrop-filter:blur(6px)}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(34,178,76,.7);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,178,76,0)}100%{box-shadow:0 0 0 0 rgba(34,178,76,0)}}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(47,123,255,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(47,123,255,0)}100%{box-shadow:0 0 0 0 rgba(47,123,255,0)}}
 @media(max-width:700px){.hero h1{max-width:none}}
 
 /* problem */
@@ -77,11 +77,11 @@ header,section,footer{position:relative;z-index:1}
 @media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;padding:30px 26px 32px;min-height:300px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(34,178,76,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(47,123,255,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{border-color:#2f3a33}
 .card:hover::before{opacity:1}
 .card.tilting{transition:transform .08s linear,border-color .3s}
-.card .ic{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(34,178,76,.1);color:var(--g);margin-bottom:56px;transform:translateZ(40px)}
+.card .ic{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(47,123,255,.1);color:var(--g);margin-bottom:56px;transform:translateZ(40px)}
 .card .ic svg{width:26px;height:26px}
 .card h3{transform:translateZ(30px)}
 .card p{margin-top:12px;color:var(--mute);font-size:16px;transform:translateZ(20px)}
@@ -92,7 +92,7 @@ header,section,footer{position:relative;z-index:1}
 .steps .fill{background:var(--g);bottom:auto;height:0;box-shadow:0 0 14px var(--g)}
 .step{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 .step .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:15px;color:var(--mute);transition:all .4s}
-.step.on .dot{border-color:var(--g);color:#06110a;background:var(--g);box-shadow:0 0 0 6px rgba(34,178,76,.14)}
+.step.on .dot{border-color:var(--g);color:#04101f;background:var(--g);box-shadow:0 0 0 6px rgba(47,123,255,.14)}
 .step h3{font-size:clamp(22px,2.4vw,28px);padding-top:8px}
 .step p{margin-top:10px;color:var(--mute);max-width:36em}
 
@@ -117,7 +117,7 @@ header,section,footer{position:relative;z-index:1}
 .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .wires .w{fill:none;stroke:#2e3732;stroke-width:2;transition:stroke .4s}
 .wires .w.done{stroke:var(--g)}
-.wires .pulse{fill:#7dffa3;filter:drop-shadow(0 0 6px var(--g)) drop-shadow(0 0 14px var(--g))}
+.wires .pulse{fill:#7db4ff;filter:drop-shadow(0 0 6px var(--g)) drop-shadow(0 0 14px var(--g))}
 .flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(20px,3.4vw,48px);row-gap:46px}
 .fnode{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;padding:14px;border:1px solid #2a312d;border-radius:16px;background:#141816;transition:border-color .4s,box-shadow .4s,transform .4s}
 .fnode:nth-child(odd){grid-row:1}.fnode:nth-child(even){grid-row:2}
@@ -126,8 +126,8 @@ header,section,footer{position:relative;z-index:1}
 .fnode .fi svg{width:21px;height:21px}
 .fnode h4{margin:0;font-size:15px;line-height:1.25}
 .fnode small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
-.fnode.on{border-color:var(--g);box-shadow:0 0 0 4px rgba(34,178,76,.12),0 12px 40px -12px rgba(34,178,76,.5);transform:translateY(-3px)}
-.fnode.on .fi{background:var(--g);color:#06110a}
+.fnode.on{border-color:var(--g);box-shadow:0 0 0 4px rgba(47,123,255,.12),0 12px 40px -12px rgba(47,123,255,.5);transform:translateY(-3px)}
+.fnode.on .fi{background:var(--g);color:#04101f}
 @media(max-width:1100px){.flow{grid-template-columns:minmax(0,1fr);max-width:360px;margin:0 auto;row-gap:34px}.fnode:nth-child(n){grid-row:auto;grid-column:1}.fnode{grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}}
 .logbox{margin-top:18px;border:1px solid var(--line);border-radius:20px;background:rgba(14,17,16,.92);padding:18px clamp(18px,3vw,28px)}
 .logbox h4{margin:0 0 10px;font-size:14px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:8px}
@@ -143,7 +143,7 @@ header,section,footer{position:relative;z-index:1}
 .feats li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
 .feats svg{width:22px;height:22px;color:var(--g);margin-top:3px}
 .phonewrap{display:grid;justify-items:center;gap:14px}
-.handset{width:min(100%,370px);height:640px;border-radius:44px;border:1px solid #2c332f;background:#0d100f;padding:12px;box-shadow:0 40px 120px -40px rgba(34,178,76,.35),inset 0 0 0 6px #151917;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.handset{width:min(100%,370px);height:640px;border-radius:44px;border:1px solid #2c332f;background:#0d100f;padding:12px;box-shadow:0 40px 120px -40px rgba(47,123,255,.35),inset 0 0 0 6px #151917;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .handset .bar{display:flex;align-items:center;gap:12px;padding:14px 14px 12px;border-bottom:1px solid #1e2421}
 .handset .av{width:40px;height:40px;border-radius:50%;background:#16301f;display:grid;place-items:center;flex:none}
 .handset .av svg{width:20px;height:24px}
@@ -153,10 +153,10 @@ header,section,footer{position:relative;z-index:1}
 .chat>:first-child{margin-top:auto}
 .msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .35s cubic-bezier(.2,.8,.2,1.2)}
 .msg.in{align-self:flex-start;background:#1c211e;border-bottom-left-radius:5px}
-.msg.out{align-self:flex-end;background:#15422a;border-bottom-right-radius:5px}
+.msg.out{align-self:flex-end;background:#12315e;border-bottom-right-radius:5px}
 .msg.sys{align-self:center;max-width:none;background:none;border:1px solid #275a37;color:var(--g2);font-size:13px;font-weight:700;border-radius:999px;padding:6px 14px}
-.typing{align-self:flex-end;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:#15422a}
-.typing i{width:6px;height:6px;border-radius:50%;background:#8fd6a6;animation:blink 1s infinite}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:#12315e}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9cc4ff;animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes blink{50%{opacity:.25}}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
@@ -184,7 +184,7 @@ header,section,footer{position:relative;z-index:1}
 
 /* contact */
 #contato{text-align:center;position:relative;overflow:hidden}
-#contato::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;translate:-50% -50%;background:radial-gradient(circle,rgba(34,178,76,.18),transparent 60%);pointer-events:none}
+#contato::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;translate:-50% -50%;background:radial-gradient(circle,rgba(47,123,255,.18),transparent 60%);pointer-events:none}
 #contato .wrap{position:relative}
 #contato h2{max-width:13em;margin:0 auto}
 #contato .lead{margin:22px auto 40px}
@@ -204,6 +204,34 @@ footer .logo{font-size:24px}
   .js .rv{opacity:1;transform:none}
   .card{transform:none!important}
 }
+
+/* stats, antes/depois, calculadora, diagnostico */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{border:1px solid var(--line);background:var(--bg2);border-radius:18px;padding:26px}
+.stat b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--g2)}
+.stat span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.vs .col{border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--bg2)}
+.vs .col.on{border-color:var(--g);box-shadow:0 20px 60px -30px rgba(47,123,255,.7)}
+.vs h3{margin-bottom:18px}.vs ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;color:var(--mute)}
+.vs li{display:flex;gap:10px}.vs .on li{color:var(--ink)}
+@media(max-width:860px){.vs{grid-template-columns:1fr}}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-top:44px;align-items:stretch}
+.calc .box{border:1px solid var(--line);background:var(--bg2);border-radius:20px;padding:30px}
+.calc label{display:block;font-weight:700;margin:18px 0 8px}.calc label:first-child{margin-top:0}
+.calc input[type=range]{width:100%;accent-color:var(--g)}
+.calc .val{color:var(--g2);font-weight:800}
+.calc .result{display:flex;flex-direction:column;justify-content:center}
+.calc .big{font-size:clamp(36px,4.6vw,56px);font-weight:800;line-height:1.05;color:var(--g2)}
+.calc .sub{color:var(--mute);margin:12px 0 24px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.diag .box{border:1px solid var(--line);background:var(--bg2);border-radius:20px;padding:30px}
+.diag ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;color:var(--mute)}
+.diag input,.diag select,.diag textarea{width:100%;margin:8px 0 16px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.diag label{font-weight:700;font-size:15px}
+@media(max-width:860px){.diag{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -211,7 +239,7 @@ footer .logo{font-size:24px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></symbol>
-  <symbol id="pw" viewBox="0 0 34 40"><path d="M9.6 17.2a10.6 10.6 0 1 0 14.8 0" fill="none" stroke="#22b24c" stroke-width="5" stroke-linecap="round"/><path d="M17 11v13" stroke="#22b24c" stroke-width="5" stroke-linecap="round"/><path d="M17 11l9-7.5" stroke="#22b24c" stroke-width="2.2" stroke-linecap="round"/><circle cx="27.4" cy="3.6" r="3.4" fill="#22b24c"/></symbol>
+  <symbol id="pw" viewBox="0 0 34 40"><path d="M9.6 17.2a10.6 10.6 0 1 0 14.8 0" fill="none" stroke="#2f7bff" stroke-width="5" stroke-linecap="round"/><path d="M17 11v13" stroke="#2f7bff" stroke-width="5" stroke-linecap="round"/><path d="M17 11l9-7.5" stroke="#2f7bff" stroke-width="2.2" stroke-linecap="round"/><circle cx="27.4" cy="3.6" r="3.4" fill="#2f7bff"/></symbol>
 </svg>
 
 <nav class="nav" id="nav">
@@ -236,6 +264,16 @@ footer .logo{font-size:24px}
   </div>
 </header>
 
+
+<section id="numeros" style="padding-top:0">
+  <div class="wrap"><div class="stats">
+    <div class="stat rv"><b>30 min</b><span>de diagnóstico gratuito, sem compromisso</span></div>
+    <div class="stat rv"><b>5 s</b><span>para o primeiro contato sair sozinho</span></div>
+    <div class="stat rv"><b>24 h</b><span>por dia de follow-up trabalhando pelo seu funil</span></div>
+    <div class="stat rv"><b>100%</b><span>remoto, atendendo empresas de todo o Brasil</span></div>
+  </div></div>
+</section>
+
 <section id="problema">
   <div class="wrap split">
     <div>
@@ -250,6 +288,26 @@ footer .logo{font-size:24px}
         <li class="rv" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Follow-ups que dependem da memória de alguém.</li>
       </ul>
       <p class="punch rv">Cada tarefa repetitiva é <span class="g">margem indo embora.</span></p>
+    </div>
+  </div>
+</section>
+
+
+<section id="antes-depois">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">A mesma operação, dois resultados.</h2>
+    <p class="lead rv" style="--d:.1s">O que muda quando o processo repetitivo sai da mão do time e entra no automático.</p></div>
+    <div class="vs">
+      <div class="col rv"><h3>Sem automação</h3><ul>
+        <li>✕ Resposta só quando sobra tempo</li>
+        <li>✕ Lead espalhado em conversa, planilha e memória</li>
+        <li>✕ Follow-up dependendo de alguém lembrar</li>
+        <li>✕ Resultado descoberto só no fim do mês</li></ul></div>
+      <div class="col on rv"><h3>Com a nodeon</h3><ul>
+        <li>✓ Primeiro contato em segundos, a qualquer hora</li>
+        <li>✓ Cada lead no sistema certo, com etapa definida</li>
+        <li>✓ Follow-up automático no dia e na hora certos</li>
+        <li>✓ Funil e relatórios atualizados em tempo real</li></ul></div>
     </div>
   </div>
 </section>
@@ -373,6 +431,50 @@ footer .logo{font-size:24px}
   </div>
 </section>
 
+
+<section id="calculadora">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">Quanto a espera está custando?</h2>
+    <p class="lead rv" style="--d:.1s">Ajuste os números da sua operação e veja o tamanho do vazamento todo mês.</p></div>
+    <div class="calc">
+      <div class="box rv">
+        <label>Leads que chegam por mês: <span class="val" id="cLeadsV">120</span></label>
+        <input type="range" id="cLeads" min="10" max="1000" step="10" value="120">
+        <label>Ticket médio: <span class="val" id="cTicketV">R$ 900</span></label>
+        <input type="range" id="cTicket" min="100" max="20000" step="100" value="900">
+        <label>Quantos ficam sem resposta rápida: <span class="val" id="cPctV">40%</span></label>
+        <input type="range" id="cPct" min="5" max="90" step="5" value="40">
+      </div>
+      <div class="box result rv">
+        <span class="lead" id="cDetail"></span>
+        <div class="big" id="cMonth"></div>
+        <p class="sub" id="cYear"></p>
+        <a class="cta" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quero estancar essa perda</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">Diagnóstico gratuito de 30 minutos.</h2>
+    <p class="lead rv" style="--d:.1s">Preencha e a conversa já começa no WhatsApp, com tudo o que você escreveu aqui.</p></div>
+    <div class="diag">
+      <div class="box rv"><h3>O que acontece na conversa</h3><ul>
+        <li>✓ Você conta como atende hoje e onde o time perde tempo</li>
+        <li>✓ A gente mostra onde o processo trava e quanto isso custa</li>
+        <li>✓ Você sai com um plano claro do que automatizar primeiro</li>
+        <li>✓ Sem compromisso: se não fizer sentido, fica só o plano</li></ul></div>
+      <form class="box rv" id="diagForm">
+        <label>Seu nome<input id="dNome" required placeholder="Como te chamamos?"></label>
+        <label>Empresa / segmento<input id="dEmpresa" placeholder="Ex.: clínica, imobiliária, consultoria"></label>
+        <label>O que mais toma tempo do time hoje?<textarea id="dDor" rows="3" placeholder="Ex.: responder lead, montar relatório, cobrar cliente"></textarea></label>
+        <button class="cta" type="submit" style="border:0;cursor:pointer">Começar pelo WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap split">
     <div class="faqside">
@@ -416,7 +518,31 @@ footer .logo{font-size:24px}
   const WHATS = '5544991512023';
   const MSG = 'Olá! Vim pelo site da nodeon e quero automatizar minha operação.';
   window.waLink = `https://wa.me/${WHATS}?text=${encodeURIComponent(MSG)}`;
-  document.querySelectorAll('.cta').forEach(a => a.href = waLink);
+  document.querySelectorAll('a.cta').forEach(a => a.href = waLink);
+  // calculadora de perda
+  const fmt = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const cL=document.getElementById('cLeads'),cT=document.getElementById('cTicket'),cP=document.getElementById('cPct');
+  function calc(){
+    const leads=+cL.value,ticket=+cT.value,pct=+cP.value;
+    const lost=Math.round(leads*pct/100), month=lost*ticket;
+    document.getElementById('cLeadsV').textContent=leads;
+    document.getElementById('cTicketV').textContent=fmt(ticket);
+    document.getElementById('cPctV').textContent=pct+'%';
+    document.getElementById('cDetail').textContent=`Estimativa: ${lost} leads sem resposta rápida por mês × seu ticket médio. Você deixa de faturar até`;
+    document.getElementById('cMonth').textContent=fmt(month)+' /mês';
+    document.getElementById('cYear').textContent=`Isso dá ${fmt(month*12)} por ano em vendas que nunca chegam a acontecer.`;
+  }
+  [cL,cT,cP].forEach(el=>el&&el.addEventListener('input',calc)); calc();
+  // diagnostico -> whatsapp
+  const df=document.getElementById('diagForm');
+  df&&df.addEventListener('submit',e=>{e.preventDefault();
+    const nome=document.getElementById('dNome').value.trim();
+    const emp=document.getElementById('dEmpresa').value.trim();
+    const dor=document.getElementById('dDor').value.trim();
+    const msg=`Olá! Sou ${nome}${emp?` (${emp})`:''}. Quero o diagnóstico gratuito de 30 min da nodeon.${dor?` O que mais toma tempo do meu time hoje: ${dor}`:''}`;
+    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,'_blank');
+  });
+
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
