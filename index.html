@@ -474,29 +474,6 @@ footer .logo{font-size:24px}
   const MSG = 'Olá! Vim pelo site da nodeon e quero automatizar minha operação.';
   window.waLink = 'https://instagram.com/nodeonautomacoes';
   document.querySelectorAll('a.cta').forEach(a => a.href = waLink);
-  // calculadora de perda
-  const fmt = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-  const cL=document.getElementById('cLeads'),cT=document.getElementById('cTicket'),cP=document.getElementById('cPct');
-  function calc(){
-    const leads=+cL.value,ticket=+cT.value,pct=+cP.value;
-    const lost=Math.round(leads*pct/100), month=lost*ticket;
-    document.getElementById('cLeadsV').textContent=leads;
-    document.getElementById('cTicketV').textContent=fmt(ticket);
-    document.getElementById('cPctV').textContent=pct+'%';
-    document.getElementById('cDetail').textContent=`Estimativa: ${lost} leads sem resposta rápida por mês × seu ticket médio. Você deixa de faturar até`;
-    document.getElementById('cMonth').textContent=fmt(month)+' /mês';
-    document.getElementById('cYear').textContent=`Isso dá ${fmt(month*12)} por ano em vendas que nunca chegam a acontecer.`;
-  }
-  [cL,cT,cP].forEach(el=>el&&el.addEventListener('input',calc)); calc();
-  // diagnostico -> whatsapp
-  const df=document.getElementById('diagForm');
-  df&&df.addEventListener('submit',e=>{e.preventDefault();
-    const nome=document.getElementById('dNome').value.trim();
-    const emp=document.getElementById('dEmpresa').value.trim();
-    const dor=document.getElementById('dDor').value.trim();
-    const msg=`Olá! Sou ${nome}${emp?` (${emp})`:''}. Quero o diagnóstico gratuito de 30 min da nodeon.${dor?` O que mais toma tempo do meu time hoje: ${dor}`:''}`;
-    window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,'_blank');
-  });
 
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
