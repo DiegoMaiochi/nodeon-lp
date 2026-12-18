@@ -398,6 +398,7 @@ footer .logo{font-size:24px}
         <div class="bar"><span class="av"><svg viewBox="0 0 34 40" aria-hidden="true"><use href="#pw"/></svg></span><div><b>Assistente virtual</b><span id="status">online</span></div></div>
         <div class="chat" id="chat" aria-live="polite"></div>
       </div>
+      <p class="exnote">Conversa de exemplo <button class="replay" type="button">Ver de novo</button></p>
     </div>
   </div>
 </section>
@@ -431,6 +432,28 @@ footer .logo{font-size:24px}
 </section>
 
 
+<section id="calculadora">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">Quanto a espera está custando?</h2>
+    <p class="lead rv" style="--d:.1s">Ajuste os números da sua operação e veja o tamanho do vazamento todo mês.</p></div>
+    <div class="calc">
+      <div class="box rv">
+        <label>Leads que chegam por mês: <span class="val" id="cLeadsV">120</span></label>
+        <input type="range" id="cLeads" min="10" max="1000" step="10" value="120">
+        <label>Ticket médio: <span class="val" id="cTicketV">R$ 900</span></label>
+        <input type="range" id="cTicket" min="100" max="20000" step="100" value="900">
+        <label>Quantos ficam sem resposta rápida: <span class="val" id="cPctV">40%</span></label>
+        <input type="range" id="cPct" min="5" max="90" step="5" value="40">
+      </div>
+      <div class="box result rv">
+        <span class="lead" id="cDetail"></span>
+        <div class="big" id="cMonth"></div>
+        <p class="sub" id="cYear"></p>
+        <a class="cta" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Quero estancar essa perda</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="diagnostico">
   <div class="wrap">
