@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nodeon</title>
+<meta name="claude:search" content="Automações e agentes de IA com n8n para empresas que vendem serviços de alto valor.">
+<meta name="description" content="Automações e agentes de IA com n8n para empresas que vendem serviços de alto valor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0d0c;--bg2:#111413;--line:#232826;--ink:#ecebe7;--mute:#9a9f9b;--g:#22b24c;--g2:#3ddc6a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(80px,12vw,150px) 0}
+.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:36em}
+.g{color:var(--g)}
+
+/* logo */
+.logo{display:inline-flex;align-items:flex-end;font:800 30px/1 "Baloo 2",Manrope,sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo svg{height:1.06em;width:auto;margin:0 .01em;transform:translateY(.12em)}
+
+/* buttons */
+.cta{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 26px;border-radius:999px;background:var(--g);color:#06110a;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;box-shadow:0 0 0 0 rgba(34,178,76,.5)}
+.cta:hover{background:var(--g2);transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(34,178,76,.6)}
+.cta:focus-visible,.nav a:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.cta svg{width:20px;height:20px;flex:none}
+.cta.sm{min-height:44px;padding:0 18px;font-size:15px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,13,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.nav .links{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+.nav .links a{text-decoration:none;color:var(--mute);transition:color .2s}
+.nav .links a:hover{color:var(--ink)}
+@media(max-width:960px){.nav .links{display:none}.nav .cta{margin-left:auto}}
+
+/* hero */
+#top{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+#net{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+header,section,footer{position:relative;z-index:1}
+.hero{position:relative;z-index:1;width:100%;pointer-events:none}
+.hero>*{pointer-events:auto}
+.hero h1{max-width:9.5em}
+.hero .lead{margin:26px 0 38px;max-width:30em}
+.hero .note{margin-top:18px;font-size:14px;color:var(--mute)}
+.badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;padding:7px 14px 7px 10px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mute);background:rgba(17,20,19,.6);backdrop-filter:blur(6px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(34,178,76,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,178,76,0)}100%{box-shadow:0 0 0 0 rgba(34,178,76,0)}}
+@media(max-width:700px){.hero h1{max-width:none}}
+
+/* problem */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.pains{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.pains li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font-size:18px}
+.pains li:first-child{padding-top:4px}
+.pains svg{width:22px;height:22px;margin-top:4px;color:#e0605a}
+.punch{margin-top:34px;font-size:clamp(20px,2vw,24px);font-weight:700}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(40px,6vw,70px)}
+.head .lead{max-width:28em}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;perspective:1000px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;padding:30px 26px 32px;min-height:300px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(34,178,76,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:#2f3a33}
+.card:hover::before{opacity:1}
+.card.tilting{transition:transform .08s linear,border-color .3s}
+.card .ic{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(34,178,76,.1);color:var(--g);margin-bottom:56px;transform:translateZ(40px)}
+.card .ic svg{width:26px;height:26px}
+.card h3{transform:translateZ(30px)}
+.card p{margin-top:12px;color:var(--mute);font-size:16px;transform:translateZ(20px)}
+
+/* steps */
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,6vw,70px)}
+.steps .track,.steps .fill{position:absolute;left:23px;top:24px;width:2px;background:var(--line);bottom:24px}
+.steps .fill{background:var(--g);bottom:auto;height:0;box-shadow:0 0 14px var(--g)}
+.step{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.step .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:15px;color:var(--mute);transition:all .4s}
+.step.on .dot{border-color:var(--g);color:#06110a;background:var(--g);box-shadow:0 0 0 6px rgba(34,178,76,.14)}
+.step h3{font-size:clamp(22px,2.4vw,28px);padding-top:8px}
+.step p{margin-top:10px;color:var(--mute);max-width:36em}
+
+
+/* para quem */
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,6vw,90px)}
+@media(max-width:760px){.whos{grid-template-columns:minmax(0,1fr)}}
+.who{position:relative;padding:30px 0 32px;border-top:1px solid var(--line)}
+.who::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--g);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.who:hover::before{width:100%}
+.who h3{font-size:clamp(22px,2.3vw,28px)}
+.who p{margin-top:10px;color:var(--mute)}
+
+/* demo */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(17,20,19,.7);color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer;transition:all .25s}
+.tabs button:hover{color:var(--ink);border-color:#35413a}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.replay:focus-visible,#faq summary:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.board{position:relative;border:1px solid var(--line);border-radius:24px;padding:52px clamp(18px,4vw,48px) clamp(22px,4vw,48px);background:radial-gradient(circle,#262c28 1px,transparent 1.3px) 0 0/22px 22px,#0e1110;overflow:hidden}
+.board .tag{position:absolute;right:18px;top:14px;font-size:13px;color:var(--mute)}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires .w{fill:none;stroke:#2e3732;stroke-width:2;transition:stroke .4s}
+.wires .w.done{stroke:var(--g)}
+.wires .pulse{fill:#7dffa3;filter:drop-shadow(0 0 6px var(--g)) drop-shadow(0 0 14px var(--g))}
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(20px,3.4vw,48px);row-gap:46px}
+.fnode{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start;padding:14px;border:1px solid #2a312d;border-radius:16px;background:#141816;transition:border-color .4s,box-shadow .4s,transform .4s}
+.fnode:nth-child(odd){grid-row:1}.fnode:nth-child(even){grid-row:2}
+.fnode:nth-child(1){grid-column:1}.fnode:nth-child(2){grid-column:2}.fnode:nth-child(3){grid-column:3}.fnode:nth-child(4){grid-column:4}.fnode:nth-child(5){grid-column:5}
+.fnode .fi{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#1d231f;color:var(--mute);transition:all .4s}
+.fnode .fi svg{width:21px;height:21px}
+.fnode h4{margin:0;font-size:15px;line-height:1.25}
+.fnode small{display:block;color:var(--mute);font-size:13px;line-height:1.3;margin-top:2px}
+.fnode.on{border-color:var(--g);box-shadow:0 0 0 4px rgba(34,178,76,.12),0 12px 40px -12px rgba(34,178,76,.5);transform:translateY(-3px)}
+.fnode.on .fi{background:var(--g);color:#06110a}
+@media(max-width:1100px){.flow{grid-template-columns:minmax(0,1fr);max-width:360px;margin:0 auto;row-gap:34px}.fnode:nth-child(n){grid-row:auto;grid-column:1}.fnode{grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}}
+.logbox{margin-top:18px;border:1px solid var(--line);border-radius:20px;background:rgba(14,17,16,.92);padding:18px clamp(18px,3vw,28px)}
+.logbox h4{margin:0 0 10px;font-size:14px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:8px}
+.logbox h4 i{width:8px;height:8px;border-radius:50%;background:var(--g);animation:ping 2s infinite}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-height:170px;align-content:start}
+.log li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px;align-items:baseline;font-size:15px;animation:logIn .4s ease}
+.log time{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:#5f6662}
+.log b{color:var(--g);font-weight:800}
+@keyframes logIn{from{opacity:0;transform:translateX(-8px)}}
+
+/* agente */
+.feats{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.feats li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.feats svg{width:22px;height:22px;color:var(--g);margin-top:3px}
+.phonewrap{display:grid;justify-items:center;gap:14px}
+.handset{width:min(100%,370px);height:640px;border-radius:44px;border:1px solid #2c332f;background:#0d100f;padding:12px;box-shadow:0 40px 120px -40px rgba(34,178,76,.35),inset 0 0 0 6px #151917;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.handset .bar{display:flex;align-items:center;gap:12px;padding:14px 14px 12px;border-bottom:1px solid #1e2421}
+.handset .av{width:40px;height:40px;border-radius:50%;background:#16301f;display:grid;place-items:center;flex:none}
+.handset .av svg{width:20px;height:24px}
+.handset .bar b{display:block;font-size:15px}
+.handset .bar span{font-size:13px;color:var(--g)}
+.chat{display:flex;flex-direction:column;gap:8px;padding:14px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2a312d transparent}
+.chat>:first-child{margin-top:auto}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.45;animation:pop .35s cubic-bezier(.2,.8,.2,1.2)}
+.msg.in{align-self:flex-start;background:#1c211e;border-bottom-left-radius:5px}
+.msg.out{align-self:flex-end;background:#15422a;border-bottom-right-radius:5px}
+.msg.sys{align-self:center;max-width:none;background:none;border:1px solid #275a37;color:var(--g2);font-size:13px;font-weight:700;border-radius:999px;padding:6px 14px}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:#15422a}
+.typing i{width:6px;height:6px;border-radius:50%;background:#8fd6a6;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.exnote{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.replay{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer}
+.replay:hover{border-color:var(--g)}
+
+/* faq */
+#faq details{border-top:1px solid var(--line)}
+#faq details:last-child{border-bottom:1px solid var(--line)}
+#faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:20px;align-items:center;padding:24px 0;font-weight:700;font-size:clamp(17px,1.6vw,20px)}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"";width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(var(--g),var(--g)) center/12px 2px no-repeat,linear-gradient(var(--g),var(--g)) center/2px 12px no-repeat;transition:transform .3s}
+#faq details[open] summary::after{transform:rotate(45deg)}
+#faq details p{color:var(--mute);padding:0 48px 26px 0;max-width:46em}
+.faqside .cta{margin-top:30px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,6vw,90px)}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{padding:30px 0;border-top:1px solid var(--line)}
+.why h3{display:flex;gap:12px;align-items:center}
+.why h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--g);flex:none;box-shadow:0 0 12px var(--g)}
+.why p{margin-top:10px;color:var(--mute)}
+
+/* contact */
+#contato{text-align:center;position:relative;overflow:hidden}
+#contato::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;translate:-50% -50%;background:radial-gradient(circle,rgba(34,178,76,.18),transparent 60%);pointer-events:none}
+#contato .wrap{position:relative}
+#contato h2{max-width:13em;margin:0 auto}
+#contato .lead{margin:22px auto 40px}
+#contato .phone{margin-top:18px;color:var(--mute);font-size:15px}
+
+footer{padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
+footer .logo{font-size:24px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .card{transform:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></symbol>
+  <symbol id="pw" viewBox="0 0 34 40"><path d="M9.6 17.2a10.6 10.6 0 1 0 14.8 0" fill="none" stroke="#22b24c" stroke-width="5" stroke-linecap="round"/><path d="M17 11v13" stroke="#22b24c" stroke-width="5" stroke-linecap="round"/><path d="M17 11l9-7.5" stroke="#22b24c" stroke-width="2.2" stroke-linecap="round"/><circle cx="27.4" cy="3.6" r="3.4" fill="#22b24c"/></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="nodeon">node<svg viewBox="0 0 34 40" aria-hidden="true"><use href="#pw"/></svg>n</a>
+    <div class="links"><a href="#servicos">Serviços</a><a href="#demo">Demonstração</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
+    <a class="cta sm" href="https://wa.me/5544991512023?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20nodeon%20e%20quero%20automatizar%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Conversar</a>
+  </div>
+</nav>
+
+<canvas id="net" aria-hidden="true"></canvas>
+
+<header id="top">
+  <div class="wrap hero">
+    <span class="badge rv"><i></i>Automações e agentes de IA com n8n</span>
+    <h1 class="rv" style="--d:.08s">Sua operação no <span class="g">automático.</span></h1>
+    <p class="lead rv" style="--d:.16s">Criamos automações e agentes de IA sob medida para empresas em que cada cliente vale muito. Menos tarefa manual, mais tempo para atender no nível que seus clientes esperam.</p>
+    <div class="rv" style="--d:.24s">
+      <a class="cta" href="https://wa.me/5544991512023?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20nodeon%20e%20quero%20automatizar%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Falar no WhatsApp</a>
+      <p class="note">Resposta direta com quem vai construir a sua automação.</p>
+    </div>
+  </div>
+</header>
+
+<section id="problema">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Seu time é bom demais para copiar e colar.</h2>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Quando cada contrato tem valor alto, nenhum lead pode esperar e nenhum cliente pode ser esquecido. Mesmo assim, boa parte do dia vai para tarefas que uma máquina faria sem errar.</p>
+    </div>
+    <div>
+      <ul class="pains">
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Leads esperando horas por uma primeira resposta.</li>
+        <li class="rv" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Os mesmos dados digitados em dois ou três sistemas.</li>
+        <li class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Relatórios montados à mão toda semana.</li>
+        <li class="rv" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Follow-ups que dependem da memória de alguém.</li>
+      </ul>
+      <p class="punch rv">Cada tarefa repetitiva é <span class="g">margem indo embora.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Para quem é.</h2>
+      <p class="lead rv" style="--d:.1s">Empresas em que cada cliente vale muito, e por isso nenhum contato pode esperar ou se perder no caminho.</p>
+    </div>
+    <div class="whos">
+      <div class="who rv"><h3>Clínicas e saúde premium</h3><p>Agendamento, confirmação e pós-consulta sem depender de alguém no telefone.</p></div>
+      <div class="who rv" style="--d:.06s"><h3>Imobiliárias de alto padrão</h3><p>Lead do portal respondido na hora e visita marcada com o corretor certo.</p></div>
+      <div class="who rv"><h3>Consultorias e serviços B2B</h3><p>Propostas, contratos e onboarding andando sozinhos entre os sistemas.</p></div>
+      <div class="who rv" style="--d:.06s"><h3>Educação e mentorias premium</h3><p>Aplicação, qualificação e matrícula com acompanhamento automático.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">O que a nodeon<br>coloca para rodar.</h2>
+      <p class="lead rv" style="--d:.1s">Fluxos construídos em n8n, ligados às ferramentas que você já usa, funcionando 24 horas por dia.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
+        <h3>Automação de processos</h3>
+        <p>Tarefas repetitivas viram fluxos que rodam sozinhos, do cadastro ao relatório.</p>
+      </article>
+      <article class="card rv" style="--d:.06s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V3M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></div>
+        <h3>Agentes de IA</h3>
+        <p>Agentes que atendem, qualificam e respondem com o contexto do seu negócio.</p>
+      </article>
+      <article class="card rv" style="--d:.12s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div>
+        <h3>Integrações entre sistemas</h3>
+        <p>CRM, ERP, planilhas, WhatsApp e e-mail conversando entre si, sem retrabalho.</p>
+      </article>
+      <article class="card rv" style="--d:.18s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div>
+        <h3>Comercial no automático</h3>
+        <p>Lead respondido na hora, follow-up no tempo certo e funil sempre atualizado.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Veja um fluxo rodando.</h2>
+      <p class="lead rv" style="--d:.1s">Escolha um cenário e acompanhe cada etapa acontecendo, do jeito que funciona dentro do n8n.</p>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Cenários">
+      <button role="tab" data-sc="0" aria-selected="true">Lead novo</button>
+      <button role="tab" data-sc="1" aria-selected="false">Pós-venda</button>
+      <button role="tab" data-sc="2" aria-selected="false">Relatório semanal</button>
+    </div>
+    <div class="board rv" id="board">
+      <span class="tag">Simulação ilustrativa</span>
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="flow" id="flow"></div>
+    </div>
+    <div class="logbox rv">
+      <h4><i></i>Execução</h4>
+      <ol class="log" id="log" aria-live="off"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="agente">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Um agente que atende como o seu melhor vendedor.</h2>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Ele responde em segundos, faz as perguntas certas, entende o que o cliente quer e entrega a conversa pronta para o seu time.</p>
+      <ul class="feats">
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Responde a qualquer hora, inclusive fins de semana.</li>
+        <li class="rv" style="--d:.05s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Qualifica com as perguntas que você definir.</li>
+        <li class="rv" style="--d:.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Marca reuniões direto na agenda do time.</li>
+        <li class="rv" style="--d:.15s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Passa a conversa para uma pessoa quando precisa.</li>
+      </ul>
+    </div>
+    <div class="phonewrap rv">
+      <div class="handset">
+        <div class="bar"><span class="av"><svg viewBox="0 0 34 40" aria-hidden="true"><use href="#pw"/></svg></span><div><b>Assistente virtual</b><span id="status">online</span></div></div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+      </div>
+      <p class="exnote">Conversa de exemplo <button class="replay" type="button">Ver de novo</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Como funciona.</h2>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Um processo direto, do primeiro papo até a automação rodando na sua operação.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <span class="track" aria-hidden="true"></span><span class="fill" id="fill" aria-hidden="true"></span>
+      <li class="step"><span class="dot">1</span><div><h3>Diagnóstico</h3><p>Entendemos sua operação e encontramos onde a automação traz mais retorno.</p></div></li>
+      <li class="step"><span class="dot">2</span><div><h3>Desenho do fluxo</h3><p>Mapeamos cada etapa, cada sistema e cada regra antes de construir.</p></div></li>
+      <li class="step"><span class="dot">3</span><div><h3>Construção em n8n</h3><p>Montamos, testamos com dados reais e colocamos para rodar.</p></div></li>
+      <li class="step"><span class="dot">4</span><div><h3>Acompanhamento</h3><p>Monitoramos, ajustamos e evoluímos conforme sua empresa cresce.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="wrap">
+    <div class="head"><h2 class="rv">Por que a nodeon.</h2></div>
+    <div class="why">
+      <div class="rv"><h3>Feito sob medida</h3><p>Nada de modelo pronto: cada fluxo nasce do jeito que a sua empresa trabalha.</p></div>
+      <div class="rv" style="--d:.06s"><h3>Construído em n8n</h3><p>Uma plataforma aberta e flexível, que pode rodar na sua própria infraestrutura.</p></div>
+      <div class="rv"><h3>IA com contexto</h3><p>Agentes treinados com as informações e o tom de voz do seu negócio.</p></div>
+      <div class="rv" style="--d:.06s"><h3>Parceria contínua</h3><p>Depois da entrega, seguimos junto para manter tudo rodando e melhorar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap split">
+    <div class="faqside">
+      <h2 class="rv">Perguntas frequentes.</h2>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Não achou a sua dúvida? Fale direto com a gente.</p>
+      <a class="cta sm rv" href="https://wa.me/5544991512023?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20nodeon%20e%20quero%20automatizar%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Tirar dúvida no WhatsApp</a>
+    </div>
+    <div class="rv">
+      <details><summary>Quanto tempo leva para uma automação ficar pronta?</summary><p>Depende do tamanho do fluxo e de quantos sistemas ele conecta. No diagnóstico definimos escopo e prazo antes de começar.</p></details>
+      <details><summary>Quanto custa?</summary><p>Cada projeto é orçado a partir do escopo levantado no diagnóstico. Chame no WhatsApp e conte o que você quer automatizar.</p></details>
+      <details><summary>Preciso trocar os sistemas que já uso?</summary><p>Na maioria dos casos, não. O n8n se conecta a CRMs, ERPs, planilhas, WhatsApp, e-mail e a qualquer sistema com API.</p></details>
+      <details><summary>Meus dados ficam seguros?</summary><p>Os fluxos podem rodar na sua própria infraestrutura e usam apenas os acessos necessários para cada tarefa.</p></details>
+      <details><summary>E se o agente de IA não souber responder?</summary><p>Definimos limites claros: quando a conversa sai do roteiro, o agente passa para uma pessoa do seu time com o resumo do que já foi falado.</p></details>
+      <details><summary>O que acontece depois da entrega?</summary><p>Acompanhamos os fluxos funcionando, ajustamos o que for preciso e evoluímos as automações conforme a operação cresce.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <h2 class="rv">Vamos ligar sua operação no <span class="g">automático?</span></h2>
+    <p class="lead rv" style="--d:.1s">Conte o que toma mais tempo do seu time hoje. A gente mostra o que dá para automatizar.</p>
+    <div class="rv" style="--d:.18s">
+      <a class="cta" href="https://wa.me/5544991512023?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20nodeon%20e%20quero%20automatizar%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Chamar no WhatsApp</a>
+      <p class="phone">WhatsApp (44) 99151-2023</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="nodeon">node<svg viewBox="0 0 34 40" aria-hidden="true"><use href="#pw"/></svg>n</a>
+    <span>Automações e agentes de IA com n8n</span>
+    <span>© 2026 nodeon</span>
+  </div>
+</footer>
+
+<script>
+{
+  // WhatsApp: troque aqui se o número mudar (todos os botões .cta usam este link)
+  const WHATS = '5544991512023';
+  const MSG = 'Olá! Vim pelo site da nodeon e quero automatizar minha operação.';
+  window.waLink = `https://wa.me/${WHATS}?text=${encodeURIComponent(MSG)}`;
+  document.querySelectorAll('.cta').forEach(a => a.href = waLink);
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nav background after scrolling
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 30);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveal on scroll
+  const rvObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => reduce ? el.classList.add('in') : rvObs.observe(el));
+
+  // 3D tilt on service cards (mouse only)
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.classList.add('tilting');
+        c.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', ((.5 - y) * 14).toFixed(2) + 'deg');
+        c.style.setProperty('--mx', x * 100 + '%');
+        c.style.setProperty('--my', y * 100 + '%');
+      });
+      c.addEventListener('pointerleave', () => {
+        c.classList.remove('tilting');
+        c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  // steps: green line fills as you scroll, nodes light up
+  const steps = document.getElementById('steps'), fill = document.getElementById('fill');
+  const items = [...steps.querySelectorAll('.step')];
+  const drawSteps = () => {
+    const r = steps.getBoundingClientRect(), total = r.height - 48;
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .6 - r.top - 24) / total));
+    fill.style.height = (p * total) + 'px';
+    items.forEach(it => it.classList.toggle('on', it.offsetTop <= p * total + 4));
+  };
+  addEventListener('scroll', drawSteps, { passive: true });
+  addEventListener('resize', drawSteps);
+  drawSteps();
+}
+</script>
+<script>
+{
+  // ===== Demonstração de fluxo (estilo n8n) =====
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IC = {
+    ai: '<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V3M9 12h.01M15 12h.01M9.5 15.5h5"/>',
+    crm: '<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5h5M16 9h5M17 13h4"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    win: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12 3 3 5-6"/>',
+    doc: '<path d="M7 3h7l5 5v13H7Z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    pay: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15h4"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7 8 6 8-6"/>',
+    star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    db: '<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'
+  };
+  const icon = k => k === 'wa' ? '<svg aria-hidden="true"><use href="#wa"/></svg>'
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+  const SC = [
+    { start: 9 * 3600 + 41 * 60, nodes: [['wa', 'Mensagem no WhatsApp', 'Gatilho'], ['ai', 'Agente de IA', 'Qualifica o lead'], ['crm', 'CRM', 'Cria e pontua o lead'], ['cal', 'Agenda', 'Marca a reunião'], ['bell', 'Vendedor avisado', 'Resumo no WhatsApp']],
+      log: ['Nova mensagem recebida de um lead', 'Agente identificou interesse e faixa de investimento', 'Lead criado no CRM com prioridade alta', 'Reunião marcada para amanhã às 15h', 'Vendedor recebeu o resumo da conversa'] },
+    { start: 14 * 3600 + 2 * 60, nodes: [['win', 'Venda fechada', 'Gatilho'], ['doc', 'Contrato', 'Gerado e enviado'], ['pay', 'Financeiro', 'Cobrança criada'], ['mail', 'Boas-vindas', 'Onboarding do cliente'], ['star', 'Pesquisa', 'Satisfação agendada']],
+      log: ['Negócio marcado como ganho no CRM', 'Contrato gerado e enviado para assinatura', 'Cobrança criada no sistema financeiro', 'Cliente recebeu a mensagem de boas-vindas', 'Pesquisa de satisfação agendada'] },
+    { start: 8 * 3600, nodes: [['clock', 'Toda segunda, 8h', 'Gatilho'], ['db', 'Coleta de dados', 'CRM, planilhas e anúncios'], ['ai', 'Agente de IA', 'Resume a semana'], ['doc', 'Relatório', 'Montado em PDF'], ['bell', 'Diretoria avisada', 'WhatsApp e e-mail']],
+      log: ['Gatilho semanal disparado', 'Dados coletados de 3 fontes', 'Agente destacou o que mudou na semana', 'Relatório montado em PDF', 'Relatório entregue para a diretoria'] }
+  ];
+  const board = document.getElementById('board'), flow = document.getElementById('flow'), wires = document.getElementById('wires'), log = document.getElementById('log');
+  const tabs = [...document.querySelectorAll('#demo [data-sc]')];
+  let sc = 0, runId = 0, done = 0, visible = false;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const hms = t => [t / 3600 | 0, (t / 60 | 0) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':');
+
+  const renderNodes = () => {
+    flow.innerHTML = SC[sc].nodes.map(([k, t, sub]) => `<div class="fnode"><span class="fi">${icon(k)}</span><div><h4>${t}</h4><small>${sub}</small></div></div>`).join('');
+    drawWires();
+  };
+  const drawWires = () => {
+    const br = board.getBoundingClientRect(), ns = [...flow.children].map(n => n.getBoundingClientRect());
+    wires.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+    let d = '';
+    for (let i = 0; i < ns.length - 1; i++) {
+      const a = ns[i], b = ns[i + 1];
+      let path;
+      if (b.left >= a.right - 2) {
+        const x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top, x2 = b.left - br.left, y2 = b.top + b.height / 2 - br.top, c = (x2 - x1) / 2;
+        path = `M${x1} ${y1}C${x1 + c} ${y1} ${x2 - c} ${y2} ${x2} ${y2}`;
+      } else {
+        const x1 = a.left + a.width / 2 - br.left, y1 = a.bottom - br.top, x2 = b.left + b.width / 2 - br.left, y2 = b.top - br.top, c = (y2 - y1) / 2;
+        path = `M${x1} ${y1}C${x1} ${y1 + c} ${x2} ${y2 - c} ${x2} ${y2}`;
+      }
+      d += `<path class="w${i < done ? ' done' : ''}" d="${path}"/>`;
+    }
+    wires.innerHTML = d + '<circle class="pulse" r="5" cx="-50" cy="-50"/>';
+  };
+  const light = (i, id) => {
+    flow.children[i]?.classList.add('on');
+    const li = document.createElement('li');
+    li.innerHTML = `<b>✓</b><time>${hms(SC[sc].start + i * 2 + (id % 7))}</time><span></span>`;
+    li.lastChild.textContent = SC[sc].log[i];
+    log.append(li);
+  };
+  const travel = (i, id) => new Promise(res => {
+    const t0 = performance.now(), dur = 900;
+    const f = now => {
+      if (id !== runId) return res();
+      const w = wires.querySelectorAll('.w')[i], dot = wires.querySelector('.pulse');
+      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      if (w && dot) { const p = w.getPointAtLength(w.getTotalLength() * e); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); }
+      if (k < 1) requestAnimationFrame(f); else { w?.classList.add('done'); dot?.setAttribute('cx', -50); res(); }
+    };
+    requestAnimationFrame(f);
+  });
+  const reset = () => { done = 0; log.innerHTML = ''; [...flow.children].forEach(n => n.classList.remove('on')); drawWires(); };
+  const run = async () => {
+    const id = ++runId;
+    reset();
+    if (reduce) { SC[sc].log.forEach((_, i) => light(i, id)); done = 4; drawWires(); return; }
+    light(0, id);
+    for (let i = 0; i < 4; i++) {
+      await sleep(300); if (id !== runId) return;
+      await travel(i, id); if (id !== runId) return;
+      done = i + 1; light(i + 1, id);
+    }
+    await sleep(2800);
+    if (id === runId && visible) { log.setAttribute('aria-live', 'off'); run(); }
+  };
+  tabs.forEach(b => b.addEventListener('click', () => {
+    sc = +b.dataset.sc;
+    tabs.forEach(t => t.setAttribute('aria-selected', t === b));
+    log.setAttribute('aria-live', 'polite');
+    renderNodes(); run();
+  }));
+  const flowRo = new ResizeObserver(drawWires); flowRo.observe(board);
+  const flowIo = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !visible) { visible = true; run(); }
+    else if (!e.isIntersecting && visible) { visible = false; if (!reduce) { runId++; } }
+  }, { threshold: .2 });
+  renderNodes();
+  if (reduce) run(); else flowIo.observe(board);
+}
+{
+  // ===== Conversa simulada com agente de IA =====
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CHAT = [
+    ['in', 'Olá! Vi o anúncio da cobertura de 4 suítes. Ainda está disponível?'],
+    ['out', 'Olá! Está sim. Sou a assistente virtual da imobiliária. Posso fazer duas perguntas rápidas para te mandar as informações certas?'],
+    ['in', 'Pode sim'],
+    ['out', 'Você procura para morar ou para investir? E qual faixa de investimento você considera?'],
+    ['in', 'Para morar. Até 3,5 milhões.'],
+    ['out', 'Perfeito, a cobertura está dentro da sua faixa. Tenho horário com o corretor amanhã às 10h ou às 15h. Qual prefere?'],
+    ['in', '15h'],
+    ['out', 'Combinado! Visita marcada para amanhã às 15h. Já te enviei a localização e o material completo.'],
+    ['sys', 'Lead qualificado · CRM atualizado · corretor avisado']
+  ];
+  const chat = document.getElementById('chat'), status = document.getElementById('status');
+  let runId = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const toEnd = () => { chat.scrollTop = chat.scrollHeight; };
+  const add = ([who, text]) => { const m = document.createElement('div'); m.className = 'msg ' + who; m.textContent = text; chat.append(m); toEnd(); };
+  const play = async () => {
+    const id = ++runId;
+    chat.innerHTML = ''; status.textContent = 'online';
+    if (reduce) { CHAT.forEach(add); return; }
+    for (let i = 0; i < CHAT.length; i++) {
+      const m = CHAT[i];
+      if (m[0] === 'out') {
+        await sleep(400); if (id !== runId) return;
+        const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+        chat.append(t); toEnd(); status.textContent = 'digitando…';
+        await sleep(Math.min(1800, 700 + m[1].length * 8)); t.remove(); if (id !== runId) return;
+        status.textContent = 'online';
+      } else { await sleep(i ? 1000 : 600); if (id !== runId) return; }
+      add(m);
+    }
+  };
+  document.querySelector('#agente .replay').addEventListener('click', play);
+  const chatIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { chatIo.disconnect(); play(); } }, { threshold: .3 });
+  if (reduce) play(); else chatIo.observe(document.querySelector('#agente .handset'));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+  // ===== Rede 3D fixa no fundo: muda de forma conforme a rolagem =====
+  // estágios: 0 esfera (topo) → 1 nuvem desorganizada (problema) → 2 linhas de fluxo (serviços…) → 3 anel "liga/desliga" (contato)
+  const cv = document.getElementById('net');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let running = false;
+  window.__net = { nodes: 0, frames: 0, stage: 0, get running() { return running; } };
+
+  const start3D = () => {
+    const T = window.THREE;
+    const small = innerWidth < 700;
+    const L = small ? 5 : 6, M = small ? 12 : 20, N = L * M, P = small ? 10 : 22, TRAIL = 6;
+
+    let seed = 7;
+    const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const lerp = (a, b, k) => a + (b - a) * k, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+    const mix4 = (arr, st) => { const k = Math.min(2, Math.floor(st)); return lerp(arr[k], arr[k + 1], clamp(st - k, 0, 1)); };
+
+    const renderer = new T.WebGLRenderer({ canvas: cv, antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+    renderer.setClearColor(0x0b0d0c, 1);
+    const scene = new T.Scene();
+    scene.fog = new T.Fog(0x0b0d0c, 7, 13.5);
+    const camera = new T.PerspectiveCamera(50, 1, 0.1, 50);
+    camera.position.z = 9;
+    const tilt = new T.Group(); scene.add(tilt);
+
+    // graph: L lanes x M columns; edges go forward (column+1) plus some links to the next lane
+    const id = (i, j) => i * M + j;
+    const edges = [], fwd = Array.from({ length: N }, () => []);
+    const link = (a, b) => { fwd[a].push(edges.length); edges.push([a, b]); };
+    for (let i = 0; i < L; i++) for (let j = 0; j < M; j++) {
+      if (j < M - 1) link(id(i, j), id(i, j + 1));
+      if (i < L - 1 && rnd() < .35) link(id(i, j), id(i + 1, Math.min(M - 1, j + (rnd() < .5 ? 0 : 1))));
+    }
+    const J = Array.from({ length: N }, () => [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]);
+    const C = Array.from({ length: N }, () => [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]);
+    const shapes = [0, 1, 2, 3].map(() => Array.from({ length: N }, () => new T.Vector3()));
+    let visW = 1, visH = 1, W = 1, H = 1;
+
+    const buildShapes = () => {
+      const R = 3, gap = .5;
+      for (let i = 0; i < L; i++) for (let j = 0; j < M; j++) {
+        const n = id(i, j), [a, b, c] = J[n];
+        const lat = ((i + .5) / L - .5) * 2.2 + b * .1, th = j / M * Math.PI * 2 + i * .55 + a * .12, r = R * (.86 + .14 * c);
+        shapes[0][n].set(Math.cos(th) * Math.cos(lat) * r, Math.sin(lat) * r, Math.sin(th) * Math.cos(lat) * r);
+        shapes[1][n].set(C[n][0] * visW * .46, C[n][1] * visH * .42, C[n][2] * 2.6);
+        const lh = Math.min(visH * .32, 2.6);
+        shapes[2][n].set((j / (M - 1) * 2 - 1) * visW * .46 + a * .1, (i / (L - 1) * 2 - 1) * lh + b * .1, c * .5);
+        const Rr = Math.min(visH * .34, visW * .4), rr = Rr * .15, ps = i / L * Math.PI * 2;
+        const t2 = Math.PI / 2 + gap + j / (M - 1) * (Math.PI * 2 - gap * 2);
+        shapes[3][n].set(Math.cos(t2) * (Rr + rr * Math.cos(ps)), Math.sin(t2) * (Rr + rr * Math.cos(ps)), rr * Math.sin(ps));
+      }
+    };
+
+    // buffers
+    const nPos = new Float32Array(N * 3), nCol = new Float32Array(N * 3), nSize = new Float32Array(N), eArr = new Float32Array(edges.length * 6);
+    const eGeo = new T.BufferGeometry();
+    eGeo.setAttribute('position', new T.BufferAttribute(eArr, 3));
+    tilt.add(new T.LineSegments(eGeo, new T.LineBasicMaterial({ color: 0x3d4f43, transparent: true, opacity: .85, fog: true })));
+
+    const uScale = { value: 1 };
+    const dotMat = (additive) => new T.ShaderMaterial({
+      uniforms: { uScale },
+      vertexShader: `attribute float size; attribute vec3 color; varying vec3 vC; varying float vF; uniform float uScale;
+        void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); float z = -mv.z;
+          gl_PointSize = size * uScale / z; gl_Position = projectionMatrix * mv; vC = color; vF = 1.0 - smoothstep(6.5, 12.5, z) * .8; }`,
+      fragmentShader: `varying vec3 vC; varying float vF;
+        void main(){ float d = length(gl_PointCoord - .5); float core = 1.0 - smoothstep(.17, .23, d);
+          float glow = (1.0 - smoothstep(.0, .5, d)) * .45; gl_FragColor = vec4(vC, max(core, glow) * vF); }`,
+      transparent: true, depthWrite: false, blending: additive ? T.AdditiveBlending : T.NormalBlending
+    });
+    const GRAY = new T.Color(.6, .64, .61), GREEN = new T.Color(.13, .7, .3), HOT = new T.Color(.3, .95, .5);
+    const isHub = Array.from({ length: N }, () => rnd() < .18), act = new Float32Array(N);
+    const nGeo = new T.BufferGeometry();
+    nGeo.setAttribute('position', new T.BufferAttribute(nPos, 3));
+    nGeo.setAttribute('color', new T.BufferAttribute(nCol, 3));
+    nGeo.setAttribute('size', new T.BufferAttribute(nSize, 1));
+    tilt.add(new T.Points(nGeo, dotMat(false)));
+
+    const pulses = Array.from({ length: P }, () => ({ e: Math.floor(rnd() * edges.length), t: rnd(), sp: .5 + rnd() * .7 }));
+    const pPos = new Float32Array(P * TRAIL * 3), pCol = new Float32Array(P * TRAIL * 3), pSize = new Float32Array(P * TRAIL);
+    for (let i = 0; i < P * TRAIL; i++) { const k = i % TRAIL, f = 1 - k / TRAIL; HOT.toArray(pCol, i * 3); pCol[i * 3] *= f; pCol[i * 3 + 1] *= f; pCol[i * 3 + 2] *= f; pSize[i] = (k ? .16 : .24) * (1 - k / (TRAIL + 2)); }
+    const pGeo = new T.BufferGeometry();
+    pGeo.setAttribute('position', new T.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new T.BufferAttribute(pCol, 3));
+    pGeo.setAttribute('size', new T.BufferAttribute(pSize, 1));
+    tilt.add(new T.Points(pGeo, dotMat(true)));
+
+    // pointer
+    const ptr = { x: 0, y: 0, cx: -1, cy: -1 }, rot = { x: 0, y: 0 };
+    const onPtr = (cx, cy) => { ptr.x = cx / innerWidth * 2 - 1; ptr.y = cy / innerHeight * 2 - 1; ptr.cx = cx; ptr.cy = cy; };
+    addEventListener('pointermove', e => onPtr(e.clientX, e.clientY), { passive: true });
+    addEventListener('pointerdown', e => onPtr(e.clientX, e.clientY), { passive: true });
+    addEventListener('touchmove', e => e.touches[0] && onPtr(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    const ptrOff = () => { ptr.x = ptr.y = 0; ptr.cx = -1; };
+    addEventListener('touchend', ptrOff, { passive: true });
+    document.addEventListener('pointerleave', ptrOff);
+    addEventListener('blur', ptrOff);
+
+    // scroll → stage
+    let anchors = [[0, 0]], target = 0, view = 0;
+    const measure = () => {
+      const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+      const top = sel => document.getElementById(sel).getBoundingClientRect().top + scrollY;
+      const c = top('contato');
+      anchors = [[0, 0], [top('problema') - vh * .5, 1], [top('servicos') - vh * .5, 2], [Math.min(c - vh * .9, max - 1), 2], [Math.min(c - vh * .2, max), 3]];
+    };
+    const stageAt = y => {
+      if (y <= anchors[0][0]) return 0;
+      for (let k = 0; k < anchors.length - 1; k++) {
+        const [y0, s0] = anchors[k], [y1, s1] = anchors[k + 1];
+        if (y <= y1) return s0 + (s1 - s0) * clamp((y - y0) / Math.max(1, y1 - y0), 0, 1);
+      }
+      return anchors[anchors.length - 1][1];
+    };
+    const readScroll = () => { target = stageAt(scrollY); window.__net.stage = target; };
+
+    const layout = () => {
+      W = cv.clientWidth || 1; H = cv.clientHeight || 1;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H; camera.updateProjectionMatrix();
+      const tn = Math.tan(T.MathUtils.degToRad(25));
+      uScale.value = H * renderer.getPixelRatio() / (2 * tn);
+      visH = 2 * tn * camera.position.z; visW = visH * camera.aspect;
+      buildShapes(); measure(); readScroll();
+    };
+
+    const v = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3();
+    let time = 0;
+    const OP = [1, .5, .34, .9], AMP = [1, .5, .3, .6];
+    const shapePos = (k, n, out) => {
+      const p = shapes[k][n];
+      if (k === 0 || k === 1) { const ang = time * (k ? .03 : .09), cs = Math.cos(ang), sn = Math.sin(ang); out.set(p.x * cs + p.z * sn, p.y, -p.x * sn + p.z * cs); }
+      else if (k === 2) out.set(p.x, p.y + Math.sin(p.x * .7 - time * 1.2) * .12, p.z);
+      else out.set(p.x, p.y + Math.sin(time * .8) * .06, p.z);
+    };
+
+    const update = (dt) => {
+      time += dt;
+      view = reduce ? target : view + (target - view) * Math.min(1, dt * 3.5);
+      const k = Math.min(2, Math.floor(view)), f0 = clamp(view - k, 0, 1), f = f0 * f0 * (3 - 2 * f0);
+      for (let n = 0; n < N; n++) {
+        shapePos(k, n, a); shapePos(k + 1, n, b);
+        v.lerpVectors(a, b, f).toArray(nPos, n * 3);
+      }
+      const s01 = clamp(view, 0, 1);
+      tilt.position.x = (W >= 900 ? visW * .22 : 0) * (1 - s01);
+      tilt.scale.setScalar(lerp(W >= 900 ? .92 : W < 500 ? .85 : .95, 1, s01));
+      cv.style.opacity = (mix4(OP, view) * (small ? .65 : 1)).toFixed(3);
+      const amp = mix4(AMP, view);
+      rot.x += (ptr.y * .35 * amp - rot.x) * Math.min(1, dt * 3);
+      rot.y += (ptr.x * .55 * amp - rot.y) * Math.min(1, dt * 3);
+      tilt.rotation.set(rot.x, rot.y, 0);
+      tilt.updateMatrixWorld();
+
+      // pulses flow forward along the graph
+      pulses.forEach((p, i) => {
+        p.t += dt * p.sp;
+        if (p.t >= 1) {
+          const to = edges[p.e][1]; act[to] = 1;
+          const opts = fwd[to];
+          p.e = opts.length ? opts[Math.floor(rnd() * opts.length)] : fwd[id(Math.floor(rnd() * L), 0)][0];
+          p.t = 0; p.sp = .5 + rnd() * .7;
+        }
+        const [e0, e1] = edges[p.e];
+        a.fromArray(nPos, e0 * 3); b.fromArray(nPos, e1 * 3);
+        for (let q = 0; q < TRAIL; q++) v.lerpVectors(a, b, Math.max(0, p.t - q * .045)).toArray(pPos, (i * TRAIL + q) * 3);
+      });
+      pGeo.attributes.position.needsUpdate = true;
+
+      edges.forEach(([e0, e1], q) => { for (let c = 0; c < 3; c++) { eArr[q * 6 + c] = nPos[e0 * 3 + c]; eArr[q * 6 + 3 + c] = nPos[e1 * 3 + c]; } });
+      eGeo.attributes.position.needsUpdate = true;
+
+      const near = 110 * 110;
+      for (let n = 0; n < N; n++) {
+        act[n] *= Math.exp(-dt * 2.2);
+        if (ptr.cx >= 0) {
+          v.fromArray(nPos, n * 3).applyMatrix4(tilt.matrixWorld).project(camera);
+          const dx = (v.x * .5 + .5) * W - ptr.cx, dy = (.5 - v.y * .5) * H - ptr.cy, d2 = dx * dx + dy * dy;
+          if (d2 < near) act[n] = Math.max(act[n], 1 - d2 / near);
+        }
+        const base = isHub[n] ? GREEN : GRAY;
+        nCol[n * 3] = base.r + (HOT.r - base.r) * act[n];
+        nCol[n * 3 + 1] = base.g + (HOT.g - base.g) * act[n];
+        nCol[n * 3 + 2] = base.b + (HOT.b - base.b) * act[n];
+        nSize[n] = (isHub[n] ? .15 : .1) + act[n] * .1;
+      }
+      nGeo.attributes.position.needsUpdate = true; nGeo.attributes.color.needsUpdate = true; nGeo.attributes.size.needsUpdate = true;
+    };
+    const draw = () => { renderer.render(scene, camera); window.__net.frames++; };
+
+    let last = 0, raf = 0;
+    const tick = (now) => {
+      if (!running) return;
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      readScroll(); update(dt); draw();
+      raf = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      const should = !reduce && !document.hidden;
+      if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(tick); }
+      else if (!should) { running = false; cancelAnimationFrame(raf); }
+    };
+
+    layout(); update(0); draw();
+    window.__net.nodes = N;
+    const ro = new ResizeObserver(() => { layout(); if (!running) { update(0); draw(); } });
+    ro.observe(cv);
+    const bodyRo = new ResizeObserver(() => { measure(); readScroll(); });
+    bodyRo.observe(document.body);
+    document.fonts?.ready.then(() => { measure(); readScroll(); });
+    addEventListener('scroll', () => { readScroll(); if (reduce) { update(0); draw(); } }, { passive: true });
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  };
+
+  if (window.THREE) { try { start3D(); } catch (e) { console.warn('3D indisponível:', e); } }
+}
+</script>
+</body>
+</html>
