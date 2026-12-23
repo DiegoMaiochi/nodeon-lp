@@ -73,6 +73,8 @@ header,section,footer{position:relative;z-index:1}
 /* services */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(40px,6vw,70px)}
 .head .lead{max-width:28em}
+.head.center{flex-direction:column;align-items:center;text-align:center}
+.head.center .lead{max-width:38em}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;perspective:1000px}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;padding:30px 26px 32px;min-height:300px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;overflow:hidden}
@@ -339,7 +341,7 @@ footer .logo{font-size:24px}
 
 <section id="servicos">
   <div class="wrap">
-    <div class="head">
+    <div class="head center">
       <h2 class="rv">Nossa especialização.</h2>
       <p class="lead rv" style="--d:.1s">Somos especialistas em agentes de IA para atendimento e agendamento, sustentados por integrações e automações que conectam sua operação.</p>
     </div>
@@ -365,7 +367,7 @@ footer .logo{font-size:24px}
 
 <section id="pacotes">
   <div class="wrap">
-    <div class="head">
+    <div class="head center">
       <h2 class="rv">Pacotes para começar.</h2>
       <p class="lead rv" style="--d:.1s">Implantação sob medida e gestão mensal para monitorar, ajustar e melhorar o agente com o uso real.</p>
     </div>
@@ -422,7 +424,7 @@ footer .logo{font-size:24px}
 
 <section id="demo">
   <div class="wrap">
-    <div class="head">
+    <div class="head center">
       <h2 class="rv">Veja um fluxo rodando.</h2>
       <p class="lead rv" style="--d:.1s">Escolha um cenário e veja atendimento, agenda e sistemas trabalhando juntos.</p>
     </div>
@@ -503,8 +505,6 @@ footer .logo{font-size:24px}
       <a class="cta sm rv" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Tirar dúvida no Instagram</a>
     </div>
     <div class="rv">
-      <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Em geral, de 7 a 14 dias no Agente Essencial, de 10 a 20 dias no Agente + Agendamento e de 3 a 6 semanas na Operação Integrada, dependendo de acessos, regras e retorno da empresa.</p></details>
-      <details><summary>Quanto custa?</summary><p>A implantação começa em R$ 1.990 no Essencial, R$ 3.490 no Agente + Agendamento e R$ 6.990 na Operação Integrada, sempre conforme o escopo. A gestão mensal da NodeOn começa em R$ 399, R$ 649 e R$ 1.190, respectivamente. Plataforma, créditos e WhatsApp/API são custos de terceiros separados.</p></details>
       <details><summary>Preciso trocar os sistemas que já uso?</summary><p>Na maioria dos casos, não. Primeiro avaliamos agenda, CRM, ERP, planilhas e ferramentas atuais e conectamos o que já existe sempre que houver integração viável.</p></details>
       <details><summary>Meus dados e contas ficam com quem?</summary><p>Preferencialmente em nome da sua empresa. A NodeOn desenha o atendimento, configura o agente, conecta os sistemas, testa e acompanha a operação sem prender sua conta.</p></details>
       <details><summary>E se o agente de IA não souber responder?</summary><p>Definimos limites claros: ele usa informações aprovadas, não inventa preço, prazo ou disponibilidade e passa a conversa para uma pessoa quando o caso sai das regras.</p></details>
