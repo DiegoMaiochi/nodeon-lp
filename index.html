@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nodeon</title>
+<title>NodeOn — Agentes de IA, integrações e automações</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="claude:search" content="Automações e agentes de IA com n8n para empresas que vendem serviços de alto valor.">
-<meta name="description" content="Automações e agentes de IA com n8n para empresas que vendem serviços de alto valor.">
+<meta name="claude:search" content="Agentes de IA para atendimento e agendamento no WhatsApp e Instagram, conectados à agenda e aos sistemas da empresa.">
+<meta name="description" content="Agentes de IA para atendimento e agendamento no WhatsApp e Instagram, conectados à agenda e aos sistemas da empresa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -73,8 +73,7 @@ header,section,footer{position:relative;z-index:1}
 /* services */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(40px,6vw,70px)}
 .head .lead{max-width:28em}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;perspective:1000px}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;perspective:1000px}
 @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;position:relative;padding:30px 26px 32px;min-height:300px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .3s;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(229,52,43,.16),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -85,6 +84,26 @@ header,section,footer{position:relative;z-index:1}
 .card .ic svg{width:26px;height:26px}
 .card h3{transform:translateZ(30px)}
 .card p{margin-top:12px;color:var(--mute);font-size:16px;transform:translateZ(20px)}
+
+/* pacotes */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:980px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{position:relative;display:flex;flex-direction:column;padding:34px 30px;border:1px solid var(--line);border-radius:24px;background:var(--bg2)}
+.plan.featured{border-color:var(--g);box-shadow:0 24px 70px -34px rgba(229,52,43,.85)}
+.plan .tagplan{align-self:flex-start;margin-bottom:22px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:13px;font-weight:700}
+.plan.featured .tagplan{border-color:var(--g);color:var(--g2)}
+.plan h3{font-size:26px}
+.plan .desc{margin-top:12px;color:var(--mute)}
+.price{margin:28px 0 6px;font-size:clamp(34px,3.6vw,46px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.price small{display:block;margin-bottom:8px;color:var(--mute);font-size:14px;font-weight:700;letter-spacing:0}
+.monthly{color:var(--g2);font-weight:800}
+.plan ul{list-style:none;margin:26px 0 32px;padding:0;display:grid;gap:12px;color:var(--mute)}
+.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.plan li::before{content:"✓";color:var(--g);font-weight:800}
+.plan .cta{margin-top:auto;justify-content:center}
+.plannote{margin-top:22px;color:var(--mute);font-size:15px;max-width:58em}
+.launch{margin-top:18px;padding:22px 24px;border:1px solid var(--g);border-radius:18px;background:rgba(229,52,43,.08)}
+.launch b{color:var(--g2)}
 
 /* steps */
 .steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,6vw,70px)}
@@ -246,7 +265,7 @@ footer .logo{font-size:24px}
 <nav class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="nodeon">node<svg viewBox="0 0 34 40" aria-hidden="true"><use href="#pw"/></svg>n</a>
-    <div class="links"><a href="#servicos">Serviços</a><a href="#demo">Demonstração</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
+    <div class="links"><a href="#servicos">Serviços</a><a href="#pacotes">Pacotes</a><a href="#demo">Demonstração</a><a href="#como">Como funciona</a><a href="#faq">Dúvidas</a></div>
     <a class="cta sm" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Conversar</a>
   </div>
 </nav>
@@ -255,12 +274,12 @@ footer .logo{font-size:24px}
 
 <header id="top">
   <div class="wrap hero">
-    <span class="badge rv"><i></i>Automações, agentes de IA e landing pages</span>
-    <h1 class="rv" style="--d:.08s">Sua operação no <span class="g">automático.</span></h1>
-    <p class="lead rv" style="--d:.16s">Criamos automações e agentes de IA sob medida para empresas em que cada cliente vale muito. Menos tarefa manual, mais tempo para atender no nível que seus clientes esperam.</p>
+    <span class="badge rv"><i></i>Agentes de IA, integrações e automações</span>
+    <h1 class="rv" style="--d:.08s">Atendimento que responde, agenda e <span class="g">organiza sua operação.</span></h1>
+    <p class="lead rv" style="--d:.16s">Criamos agentes de IA para WhatsApp e Instagram, conectados à sua agenda e aos seus sistemas, para sua empresa atender em segundos sem aumentar a equipe.</p>
     <div class="rv" style="--d:.24s">
       <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Chamar no Instagram</a>
-      <p class="note">Resposta direta com quem vai construir a sua automação.</p>
+      <p class="note">Resposta direta com quem vai desenhar e implantar o seu agente.</p>
     </div>
   </div>
 </header>
@@ -270,17 +289,17 @@ footer .logo{font-size:24px}
 <section id="problema">
   <div class="wrap split">
     <div>
-      <h2 class="rv">Seu time é bom demais para copiar e colar.</h2>
-      <p class="lead rv" style="--d:.1s;margin-top:24px">Quando cada contrato tem valor alto, nenhum lead pode esperar e nenhum cliente pode ser esquecido. Mesmo assim, boa parte do dia vai para tarefas que uma máquina faria sem errar.</p>
+      <h2 class="rv">Seu cliente não pode esperar alguém ficar online.</h2>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Mensagem sem resposta esfria, agendamento manual consome o time e informação espalhada vira retrabalho. O agente cuida da primeira resposta e do processo; sua equipe entra onde uma pessoa faz diferença.</p>
     </div>
     <div>
       <ul class="pains">
-        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Leads esperando horas por uma primeira resposta.</li>
-        <li class="rv" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Os mesmos dados digitados em dois ou três sistemas.</li>
-        <li class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Relatórios montados à mão toda semana.</li>
-        <li class="rv" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Follow-ups que dependem da memória de alguém.</li>
+        <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Cliente chama no WhatsApp e fica horas sem resposta.</li>
+        <li class="rv" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Agendamento depende de ida e volta manual.</li>
+        <li class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Cliente marca, esquece e falta sem aviso.</li>
+        <li class="rv" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Dados espalhados entre conversa, agenda, CRM e planilhas.</li>
       </ul>
-      <p class="punch rv">Cada tarefa repetitiva é <span class="g">margem indo embora.</span></p>
+      <p class="punch rv">Cada demora no atendimento é <span class="g">oportunidade indo embora.</span></p>
     </div>
   </div>
 </section>
@@ -289,18 +308,18 @@ footer .logo{font-size:24px}
 <section id="antes-depois">
   <div class="wrap">
     <div class="head"><h2 class="rv">A mesma operação, dois resultados.</h2>
-    <p class="lead rv" style="--d:.1s">O que muda quando o processo repetitivo sai da mão do time e entra no automático.</p></div>
+    <p class="lead rv" style="--d:.1s">O que muda quando atendimento, agenda e sistemas passam a trabalhar juntos.</p></div>
     <div class="vs">
-      <div class="col rv"><h3>Sem automação</h3><ul>
-        <li>✕ Resposta só quando sobra tempo</li>
-        <li>✕ Lead espalhado em conversa, planilha e memória</li>
-        <li>✕ Follow-up dependendo de alguém lembrar</li>
-        <li>✕ Resultado descoberto só no fim do mês</li></ul></div>
-      <div class="col on rv"><h3>Com a nodeon</h3><ul>
+      <div class="col rv"><h3>Sem agente</h3><ul>
+        <li>✕ Resposta só quando alguém está online</li>
+        <li>✕ Horário marcado em conversa solta</li>
+        <li>✕ Cliente esquece e ninguém lembra</li>
+        <li>✕ Informação copiada para agenda, CRM e planilha</li></ul></div>
+      <div class="col on rv"><h3>Com a NodeOn</h3><ul>
         <li>✓ Primeiro contato em segundos, a qualquer hora</li>
-        <li>✓ Cada lead no sistema certo, com etapa definida</li>
-        <li>✓ Follow-up automático no dia e na hora certos</li>
-        <li>✓ Funil e relatórios atualizados em tempo real</li></ul></div>
+        <li>✓ Agendamento, remarcação e cancelamento pelas regras da empresa</li>
+        <li>✓ Lembrete automático antes do compromisso</li>
+        <li>✓ Cliente registrado no sistema certo, sem digitação repetida</li></ul></div>
     </div>
   </div>
 </section>
@@ -309,13 +328,13 @@ footer .logo{font-size:24px}
   <div class="wrap">
     <div class="head">
       <h2 class="rv">Para quem é.</h2>
-      <p class="lead rv" style="--d:.1s">Empresas em que cada cliente vale muito, e por isso nenhum contato pode esperar ou se perder no caminho.</p>
+      <p class="lead rv" style="--d:.1s">Empresas que recebem muitos contatos, dependem de horário marcado ou perdem oportunidades fora do expediente.</p>
     </div>
     <div class="whos">
-      <div class="who rv"><h3>Clínicas e saúde premium</h3><p>Agendamento, confirmação e pós-consulta sem depender de alguém no telefone.</p></div>
-      <div class="who rv" style="--d:.06s"><h3>Imobiliárias de alto padrão</h3><p>Lead do portal respondido na hora e visita marcada com o corretor certo.</p></div>
-      <div class="who rv"><h3>Consultorias e serviços B2B</h3><p>Propostas, contratos e onboarding andando sozinhos entre os sistemas.</p></div>
-      <div class="who rv" style="--d:.06s"><h3>Educação e mentorias premium</h3><p>Aplicação, qualificação e matrícula com acompanhamento automático.</p></div>
+      <div class="who rv"><h3>Clínicas e consultórios</h3><p>Atendimento, agendamento, confirmação e lembrete sem depender de alguém no telefone.</p></div>
+      <div class="who rv" style="--d:.06s"><h3>Salões, barbearias e estética</h3><p>Cliente escolhe o serviço, vê horários e marca pela conversa.</p></div>
+      <div class="who rv"><h3>Escritórios e prestadores</h3><p>Qualificação, coleta de dados e reunião marcada com a pessoa certa.</p></div>
+      <div class="who rv" style="--d:.06s"><h3>Imobiliárias, escolas e lojas</h3><p>Lead respondido na hora, registrado no sistema e acompanhado sem esquecimento.</p></div>
     </div>
   </div>
 </section>
@@ -323,36 +342,84 @@ footer .logo{font-size:24px}
 <section id="servicos">
   <div class="wrap">
     <div class="head">
-      <h2 class="rv">O que a nodeon<br>coloca para rodar.</h2>
-      <p class="lead rv" style="--d:.1s">Fluxos construídos em n8n, ligados às ferramentas que você já usa, funcionando 24 horas por dia.</p>
+      <h2 class="rv">O carro-chefe da NodeOn.</h2>
+      <p class="lead rv" style="--d:.1s">Agentes de IA na linha de frente, sustentados por integrações e automações que conectam sua operação.</p>
     </div>
     <div class="cards">
       <article class="card rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
-        <h3>Automação de processos</h3>
-        <p>Tarefas repetitivas viram fluxos que rodam sozinhos, do cadastro ao relatório.</p>
-      </article>
-      <article class="card rv" style="--d:.06s">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V3M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></div>
         <h3>Agentes de IA</h3>
-        <p>Agentes que atendem, qualificam e respondem com o contexto do seu negócio.</p>
+        <p>Atendem, tiram dúvidas, qualificam, agendam, lembram e chamam uma pessoa quando o caso exige.</p>
+      </article>
+      <article class="card rv" style="--d:.06s">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div>
+        <h3>Integrações</h3>
+        <p>Agenda, CRM, ERP, e-commerce, planilhas e sistemas internos conversando sem retrabalho.</p>
       </article>
       <article class="card rv" style="--d:.12s">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div>
-        <h3>Integrações entre sistemas</h3>
-        <p>CRM, ERP, planilhas, WhatsApp e e-mail conversando entre si, sem retrabalho.</p>
-      </article>
-      <article class="card rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M7 21h10"/></svg></div>
-        <h3>Landing pages</h3>
-        <p>Páginas de venda como esta: rápidas, bonitas e já ligadas às suas automações, do clique ao cadastro no sistema.</p>
-      </article>
-      <article class="card rv" style="--d:.18s">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg></div>
-        <h3>Comercial no automático</h3>
-        <p>Lead respondido na hora, follow-up no tempo certo e funil sempre atualizado.</p>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg></div>
+        <h3>Automações</h3>
+        <p>Cadastro, aviso para a equipe, follow-up, pós-venda, cobrança e relatório rodando sozinhos.</p>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">Pacotes para começar.</h2>
+      <p class="lead rv" style="--d:.1s">Implantação sob medida e gestão mensal para monitorar, ajustar e melhorar o agente com o uso real.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <span class="tagplan">Primeiro atendimento</span>
+        <h3>Agente Essencial</h3>
+        <p class="desc">Para parar de deixar cliente esperando e organizar a primeira resposta.</p>
+        <p class="price"><small>Implantação a partir de</small>R$ 1.990</p>
+        <p class="monthly">+ gestão NodeOn de R$ 399/mês</p>
+        <ul>
+          <li>1 agente em 1 canal principal</li>
+          <li>Base de conhecimento e tom de voz da empresa</li>
+          <li>Qualificação e coleta de dados</li>
+          <li>Transferência para uma pessoa quando necessário</li>
+          <li>Até 4h/mês de monitoramento e ajustes</li>
+        </ul>
+        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Quero o Essencial</a>
+      </article>
+      <article class="plan featured rv" style="--d:.06s">
+        <span class="tagplan">Pacote principal</span>
+        <h3>Agente + Agendamento</h3>
+        <p class="desc">Para transformar conversa em horário confirmado, sem ida e volta manual.</p>
+        <p class="price"><small>Implantação a partir de</small>R$ 3.490</p>
+        <p class="monthly">+ gestão NodeOn de R$ 649/mês</p>
+        <ul>
+          <li>Tudo do Agente Essencial</li>
+          <li>Integração com 1 agenda e consulta de horários</li>
+          <li>Confirmação, lembrete, remarcação e cancelamento</li>
+          <li>Registro em planilha ou CRM simples</li>
+          <li>Até 8h/mês de monitoramento e melhorias</li>
+        </ul>
+        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Quero agendar no automático</a>
+      </article>
+      <article class="plan rv" style="--d:.12s">
+        <span class="tagplan">Operação conectada</span>
+        <h3>Operação Integrada</h3>
+        <p class="desc">Para o agente conversar com a operação inteira, não só responder mensagens.</p>
+        <p class="price"><small>Implantação a partir de</small>R$ 6.990</p>
+        <p class="monthly">+ gestão NodeOn a partir de R$ 1.190/mês</p>
+        <ul>
+          <li>Agente conectado a CRM, ERP, e-commerce ou sistema interno</li>
+          <li>Automações e atualizações entre sistemas</li>
+          <li>Pós-venda, recuperação e alertas para a equipe</li>
+          <li>Relatórios operacionais</li>
+          <li>Até 18h/mês de monitoramento e otimização</li>
+        </ul>
+        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Quero integrar minha operação</a>
+      </article>
+    </div>
+    <div class="launch rv"><b>Condição de lançamento:</b> as 3 primeiras implantações padrão do Agente + Agendamento saem por <b>R$ 2.490</b> de implantação, para empresas que autorizarem um case anonimizado e enviarem feedback após 30 dias. Gestão mensal de R$ 649/mês.</div>
+    <p class="plannote rv">Valores de implantação são “a partir de” e dependem de canais, regras e integrações. Plataforma do agente, créditos de IA, WhatsApp/API e outras assinaturas de terceiros são custos separados, preferencialmente em conta da própria empresa. Automações pontuais a partir de R$ 890 por fluxo e integrações a partir de R$ 1.990.</p>
   </div>
 </section>
 
@@ -360,7 +427,7 @@ footer .logo{font-size:24px}
   <div class="wrap">
     <div class="head">
       <h2 class="rv">Veja um fluxo rodando.</h2>
-      <p class="lead rv" style="--d:.1s">Escolha um cenário e acompanhe cada etapa acontecendo, do jeito que funciona dentro do n8n.</p>
+      <p class="lead rv" style="--d:.1s">Escolha um cenário e veja atendimento, agenda e sistemas trabalhando juntos.</p>
     </div>
     <div class="tabs rv" role="tablist" aria-label="Cenários">
       <button role="tab" data-sc="0" aria-selected="true">Lead novo</button>
@@ -382,13 +449,13 @@ footer .logo{font-size:24px}
 <section id="agente">
   <div class="wrap split">
     <div>
-      <h2 class="rv">Um agente que atende como o seu melhor vendedor.</h2>
-      <p class="lead rv" style="--d:.1s;margin-top:24px">Ele responde em segundos, faz as perguntas certas, entende o que o cliente quer e entrega a conversa pronta para o seu time.</p>
+      <h2 class="rv">Um agente que atende, agenda e sabe quando chamar seu time.</h2>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Ele responde em segundos, usa as informações aprovadas da empresa, confirma os dados e entrega a conversa pronta para a equipe.</p>
       <ul class="feats">
         <li class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Responde a qualquer hora, inclusive fins de semana.</li>
         <li class="rv" style="--d:.05s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Qualifica com as perguntas que você definir.</li>
-        <li class="rv" style="--d:.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Marca reuniões direto na agenda do time.</li>
-        <li class="rv" style="--d:.15s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Passa a conversa para uma pessoa quando precisa.</li>
+        <li class="rv" style="--d:.1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Agenda, lembra, remarca ou cancela conforme suas regras.</li>
+        <li class="rv" style="--d:.15s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Registra o atendimento e passa para uma pessoa quando precisa.</li>
       </ul>
     </div>
     <div class="phonewrap rv">
@@ -404,14 +471,14 @@ footer .logo{font-size:24px}
   <div class="wrap split" style="align-items:center">
     <div style="position:sticky;top:38vh;align-self:start">
       <h2 class="rv">Como funciona.</h2>
-      <p class="lead rv" style="--d:.1s;margin-top:24px">Um processo direto, do primeiro papo até a automação rodando na sua operação.</p>
+      <p class="lead rv" style="--d:.1s;margin-top:24px">Um processo direto, do diagnóstico até o agente atendendo e agendando na sua operação.</p>
     </div>
     <ol class="steps" id="steps">
       <span class="track" aria-hidden="true"></span><span class="fill" id="fill" aria-hidden="true"></span>
-      <li class="step"><span class="dot">1</span><div><h3>Diagnóstico</h3><p>Entendemos sua operação e encontramos onde a automação traz mais retorno.</p></div></li>
-      <li class="step"><span class="dot">2</span><div><h3>Desenho do fluxo</h3><p>Mapeamos cada etapa, cada sistema e cada regra antes de construir.</p></div></li>
-      <li class="step"><span class="dot">3</span><div><h3>Construção em n8n</h3><p>Montamos, testamos com dados reais e colocamos para rodar.</p></div></li>
-      <li class="step"><span class="dot">4</span><div><h3>Acompanhamento</h3><p>Monitoramos, ajustamos e evoluímos conforme sua empresa cresce.</p></div></li>
+      <li class="step"><span class="dot">1</span><div><h3>Diagnóstico</h3><p>Entendemos atendimento, serviços, regras, agenda e sistemas atuais.</p></div></li>
+      <li class="step"><span class="dot">2</span><div><h3>Desenho do atendimento</h3><p>Definimos o que o agente responde, o que nunca promete e quando chama um humano.</p></div></li>
+      <li class="step"><span class="dot">3</span><div><h3>Construção e testes</h3><p>Criamos o agente, conectamos agenda e sistemas e testamos cenários reais e exceções.</p></div></li>
+      <li class="step"><span class="dot">4</span><div><h3>Publicação e melhoria</h3><p>Acompanhamos as conversas, corrigimos desvios e melhoramos dentro da gestão mensal contratada.</p></div></li>
     </ol>
   </div>
 </section>
@@ -420,10 +487,10 @@ footer .logo{font-size:24px}
   <div class="wrap">
     <div class="head"><h2 class="rv">Por que a nodeon.</h2></div>
     <div class="why">
-      <div class="rv"><h3>Feito sob medida</h3><p>Nada de modelo pronto: cada fluxo nasce do jeito que a sua empresa trabalha.</p></div>
-      <div class="rv" style="--d:.06s"><h3>Construído em n8n</h3><p>Uma plataforma aberta e flexível, que pode rodar na sua própria infraestrutura.</p></div>
-      <div class="rv"><h3>IA com contexto</h3><p>Agentes treinados com as informações e o tom de voz do seu negócio.</p></div>
-      <div class="rv" style="--d:.06s"><h3>Parceria contínua</h3><p>Depois da entrega, seguimos junto para manter tudo rodando e melhorar.</p></div>
+      <div class="rv"><h3>Feito sob medida</h3><p>Nada de robô genérico: regras, respostas e integrações nascem do jeito que sua empresa trabalha.</p></div>
+      <div class="rv" style="--d:.06s"><h3>Conectado aos seus sistemas</h3><p>Agenda, CRM, ERP, planilhas e ferramentas atuais entram no mesmo processo sempre que houver caminho viável.</p></div>
+      <div class="rv"><h3>IA com contexto</h3><p>Agentes treinados com informações aprovadas, limites claros e o tom de voz do seu negócio.</p></div>
+      <div class="rv" style="--d:.06s"><h3>Gestão contínua</h3><p>Monitoramento e ajustes mensais com limite de horas definido por pacote, sem surpresa no escopo.</p></div>
     </div>
   </div>
 </section>
@@ -439,20 +506,20 @@ footer .logo{font-size:24px}
       <a class="cta sm rv" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Tirar dúvida no Instagram</a>
     </div>
     <div class="rv">
-      <details><summary>Quanto tempo leva para uma automação ficar pronta?</summary><p>Depende do tamanho do fluxo e de quantos sistemas ele conecta. No diagnóstico definimos escopo e prazo antes de começar.</p></details>
-      <details><summary>Quanto custa?</summary><p>Cada projeto é orçado a partir do escopo levantado no diagnóstico. Chame no Instagram e conte o que você quer automatizar.</p></details>
-      <details><summary>Preciso trocar os sistemas que já uso?</summary><p>Na maioria dos casos, não. O n8n se conecta a CRMs, ERPs, planilhas, WhatsApp, e-mail e a qualquer sistema com API.</p></details>
-      <details><summary>Meus dados ficam seguros?</summary><p>Os fluxos podem rodar na sua própria infraestrutura e usam apenas os acessos necessários para cada tarefa.</p></details>
-      <details><summary>E se o agente de IA não souber responder?</summary><p>Definimos limites claros: quando a conversa sai do roteiro, o agente passa para uma pessoa do seu time com o resumo do que já foi falado.</p></details>
-      <details><summary>O que acontece depois da entrega?</summary><p>Acompanhamos os fluxos funcionando, ajustamos o que for preciso e evoluímos as automações conforme a operação cresce.</p></details>
+      <details><summary>Quanto tempo leva para ficar pronto?</summary><p>Em geral, de 7 a 14 dias no Agente Essencial, de 10 a 20 dias no Agente + Agendamento e de 3 a 6 semanas na Operação Integrada, dependendo de acessos, regras e retorno da empresa.</p></details>
+      <details><summary>Quanto custa?</summary><p>A implantação começa em R$ 1.990 no Essencial, R$ 3.490 no Agente + Agendamento e R$ 6.990 na Operação Integrada, sempre conforme o escopo. A gestão mensal da NodeOn começa em R$ 399, R$ 649 e R$ 1.190, respectivamente. Plataforma, créditos e WhatsApp/API são custos de terceiros separados.</p></details>
+      <details><summary>Preciso trocar os sistemas que já uso?</summary><p>Na maioria dos casos, não. Primeiro avaliamos agenda, CRM, ERP, planilhas e ferramentas atuais e conectamos o que já existe sempre que houver integração viável.</p></details>
+      <details><summary>Meus dados e contas ficam com quem?</summary><p>Preferencialmente em nome da sua empresa. A NodeOn desenha o atendimento, configura o agente, conecta os sistemas, testa e acompanha a operação sem prender sua conta.</p></details>
+      <details><summary>E se o agente de IA não souber responder?</summary><p>Definimos limites claros: ele usa informações aprovadas, não inventa preço, prazo ou disponibilidade e passa a conversa para uma pessoa quando o caso sai das regras.</p></details>
+      <details><summary>O que a gestão mensal inclui?</summary><p>Monitoramento, análise de conversas e ajustes dentro do limite de horas do pacote: 4h/mês no Essencial, 8h/mês no Agente + Agendamento e 18h/mês na Operação Integrada. Novo canal, fluxo ou integração é orçado separadamente.</p></details>
     </div>
   </div>
 </section>
 
 <section id="contato">
   <div class="wrap">
-    <h2 class="rv">Vamos ligar sua operação no <span class="g">automático?</span></h2>
-    <p class="lead rv" style="--d:.1s">Conte o que toma mais tempo do seu time hoje. A gente mostra o que dá para automatizar.</p>
+    <h2 class="rv">Vamos colocar seu atendimento no <span class="g">automático?</span></h2>
+    <p class="lead rv" style="--d:.1s">Conte como sua empresa atende e agenda hoje. A gente mostra onde o agente entra e o que dá para conectar.</p>
     <div class="rv" style="--d:.18s">
       <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Chamar no Instagram</a>
       <p class="phone">Instagram @nodeonautomacoes</p>
@@ -463,7 +530,7 @@ footer .logo{font-size:24px}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="nodeon">node<svg viewBox="0 0 34 40" aria-hidden="true"><use href="#pw"/></svg>n</a>
-    <span>Automações e agentes de IA com n8n</span>
+    <span>Agentes de IA, integrações e automações</span>
     <span>© 2026 nodeon</span>
   </div>
 </footer>
@@ -524,7 +591,7 @@ footer .logo{font-size:24px}
 </script>
 <script>
 {
-  // ===== Demonstração de fluxo (estilo n8n) =====
+  // ===== Demonstração de fluxo =====
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IC = {
     ai: '<rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V3M9 12h.01M15 12h.01M9.5 15.5h5"/>',
@@ -627,15 +694,15 @@ footer .logo{font-size:24px}
   // ===== Conversa simulada com agente de IA =====
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CHAT = [
-    ['in', 'Olá! Vi o anúncio da cobertura de 4 suítes. Ainda está disponível?'],
-    ['out', 'Olá! Está sim. Sou a assistente virtual da imobiliária. Posso fazer duas perguntas rápidas para te mandar as informações certas?'],
-    ['in', 'Pode sim'],
-    ['out', 'Você procura para morar ou para investir? E qual faixa de investimento você considera?'],
-    ['in', 'Para morar. Até 3,5 milhões.'],
-    ['out', 'Perfeito, a cobertura está dentro da sua faixa. Tenho horário com o corretor amanhã às 10h ou às 15h. Qual prefere?'],
+    ['in', 'Oi! Vocês têm horário para uma avaliação esta semana?'],
+    ['out', 'Oi! Sou a assistente virtual da clínica. Posso verificar para você. É primeira consulta ou retorno?'],
+    ['in', 'Primeira consulta'],
+    ['out', 'Tenho amanhã às 10h ou às 15h. Qual horário prefere?'],
     ['in', '15h'],
-    ['out', 'Combinado! Visita marcada para amanhã às 15h. Já te enviei a localização e o material completo.'],
-    ['sys', 'Lead qualificado · CRM atualizado · corretor avisado']
+    ['out', 'Perfeito. Para confirmar, me passa seu nome completo e telefone?'],
+    ['in', 'Ana Souza, 44 99999-0000'],
+    ['out', 'Confirmado, Ana: avaliação amanhã às 15h. Você receberá um lembrete antes do horário. Se precisar remarcar, é só chamar aqui.'],
+    ['sys', 'Agendamento criado · equipe avisada · lembrete programado']
   ];
   const chat = document.getElementById('chat'), status = document.getElementById('status');
   let runId = 0;

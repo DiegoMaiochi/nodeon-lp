@@ -1,5 +1,5 @@
-# nodeon — landing page
+# NodeOn — página da empresa
 
-Landing page da NodeOn: automações e agentes de IA com n8n.
+Página da NodeOn: agentes de IA para atendimento e agendamento, integrações e automações.
 
 Site estático em um único `index.html` (sem build). Deploy via Vercel.
