@@ -100,10 +100,8 @@ header,section,footer{position:relative;z-index:1}
 .plan ul{list-style:none;margin:26px 0 32px;padding:0;display:grid;gap:12px;color:var(--mute)}
 .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
 .plan li::before{content:"✓";color:var(--g);font-weight:800}
-.plan .cta{margin-top:auto;justify-content:center}
+.plan .cta{margin-top:auto;justify-content:center;text-align:center;line-height:1.25;padding-top:12px;padding-bottom:12px}
 .plannote{margin-top:22px;color:var(--mute);font-size:15px;max-width:58em}
-.launch{margin-top:18px;padding:22px 24px;border:1px solid var(--g);border-radius:18px;background:rgba(229,52,43,.08)}
-.launch b{color:var(--g2)}
 
 /* steps */
 .steps{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:clamp(40px,6vw,70px)}
@@ -342,8 +340,8 @@ footer .logo{font-size:24px}
 <section id="servicos">
   <div class="wrap">
     <div class="head">
-      <h2 class="rv">O carro-chefe da NodeOn.</h2>
-      <p class="lead rv" style="--d:.1s">Agentes de IA na linha de frente, sustentados por integrações e automações que conectam sua operação.</p>
+      <h2 class="rv">Nossa especialização.</h2>
+      <p class="lead rv" style="--d:.1s">Somos especialistas em agentes de IA para atendimento e agendamento, sustentados por integrações e automações que conectam sua operação.</p>
     </div>
     <div class="cards">
       <article class="card rv">
@@ -385,7 +383,7 @@ footer .logo{font-size:24px}
           <li>Transferência para uma pessoa quando necessário</li>
           <li>Até 4h/mês de monitoramento e ajustes</li>
         </ul>
-        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Quero o Essencial</a>
+        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Conhecer plano Agente Essencial</a>
       </article>
       <article class="plan featured rv" style="--d:.06s">
         <span class="tagplan">Pacote principal</span>
@@ -400,7 +398,7 @@ footer .logo{font-size:24px}
           <li>Registro em planilha ou CRM simples</li>
           <li>Até 8h/mês de monitoramento e melhorias</li>
         </ul>
-        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Quero agendar no automático</a>
+        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Conhecer plano Agente + Agendamento</a>
       </article>
       <article class="plan rv" style="--d:.12s">
         <span class="tagplan">Operação conectada</span>
@@ -415,10 +413,9 @@ footer .logo{font-size:24px}
           <li>Relatórios operacionais</li>
           <li>Até 18h/mês de monitoramento e otimização</li>
         </ul>
-        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Quero integrar minha operação</a>
+        <a class="cta" href="https://instagram.com/nodeonautomacoes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Conhecer plano Operação Integrada</a>
       </article>
     </div>
-    <div class="launch rv"><b>Condição de lançamento:</b> as 3 primeiras implantações padrão do Agente + Agendamento saem por <b>R$ 2.490</b> de implantação, para empresas que autorizarem um case anonimizado e enviarem feedback após 30 dias. Gestão mensal de R$ 649/mês.</div>
     <p class="plannote rv">Valores de implantação são “a partir de” e dependem de canais, regras e integrações. Plataforma do agente, créditos de IA, WhatsApp/API e outras assinaturas de terceiros são custos separados, preferencialmente em conta da própria empresa. Automações pontuais a partir de R$ 890 por fluxo e integrações a partir de R$ 1.990.</p>
   </div>
 </section>
@@ -606,7 +603,7 @@ footer .logo{font-size:24px}
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     db: '<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'
   };
-  const icon = k => k === 'wa' ? '<svg aria-hidden="true"><use href="#ig"/></svg>'
+  const icon = k => k === 'wa' ? '<svg aria-hidden="true"><use href="#wa"/></svg>'
     : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
   const SC = [
     { start: 9 * 3600 + 41 * 60, nodes: [['wa', 'Mensagem no WhatsApp', 'Gatilho'], ['ai', 'Agente de IA', 'Qualifica o lead'], ['crm', 'CRM', 'Cria e pontua o lead'], ['cal', 'Agenda', 'Marca a reunião'], ['bell', 'Vendedor avisado', 'Resumo no WhatsApp']],
